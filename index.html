@@ -277,7 +277,7 @@
         </span>
         <div class="truncate flex items-baseline gap-2.5">
           <span class="font-semibold tracking-tight text-sm sm:text-[15px]">The Monday Drop</span>
-          <span class="hidden sm:inline text-xs font-mono text-zinc-500 dark:text-zinc-400">Weekly Edition · Nov 23–Nov 30, 2026</span>
+          <span class="hidden sm:inline text-xs font-mono text-zinc-500 dark:text-zinc-400">Issue #04 · Nov 16–23, 2026</span>
         </div>
       </div>
 
@@ -308,7 +308,7 @@
           <div class="space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider glass-pill text-zinc-600 dark:text-zinc-300">
               <span class="h-1.5 w-1.5 rounded-full bg-[#0071E3]"></span>
-              <span>Weekly Product &amp; Tool Digest · Nov 23–Nov 30, 2026</span>
+              <span>Weekly Product &amp; Tool Digest · Nov 16–23</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-normal leading-[1.03] text-[#1D1D1F] dark:text-white">
               Eight releases worth your attention this week.
@@ -377,13 +377,13 @@
       <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div id="categoryFilters" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by category">
           <button type="button" data-cat="all" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            All (6)
+            All (8)
           </button>
           <button type="button" data-cat="coding" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Coding &amp; Models (3)
+            Coding &amp; Models (4)
           </button>
           <button type="button" data-cat="images-video" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Images &amp; Worlds (1)
+            Images &amp; Worlds (2)
           </button>
           <button type="button" data-cat="productivity" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
             Productivity &amp; Writing (2)
@@ -464,7 +464,7 @@
   </main>
 
   <footer class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 border-t border-black/5 dark:border-white/10 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-    <span class="font-mono">The Monday Drop · Issue #04 (Nov 23–Nov 30, 2026)</span>
+    <span class="font-mono">The Monday Drop · Issue #04 (Nov 16–23, 2026)</span>
     <span>Curated from official release notes &amp; announcements.</span>
   </footer>
 
@@ -476,108 +476,134 @@
   <script>
     const TOOLS = [
       {
-            "id": "amazon-quick-docs-sheets-slides",
-            "name": "Amazon Quick Docs, Sheets, and Slides",
-            "date": "Nov 30, 2026",
-            "category": "productivity",
-            "categoryLabel": "Productivity & Writing",
-            "accent": "from-emerald-500/20 to-lime-500/20",
-            "featured": true,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid",
-            "pricingDetail": "Part of Amazon's agentic AI workspace updates for AWS Quick.",
-            "oneLine": "Amazon Web Services introduced AI-native Docs, Sheets, and Slides to challenge Microsoft and Google in the enterprise productivity space.",
-            "usefulFor": "Enterprise professionals and teams looking for agentic workspace alternatives",
-            "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-            "highlight": "Amazon enters the core office suite market directly with new AI-native collaboration apps.",
-            "initialVotes": 14
+        id: 'gpt-6-2',
+        name: 'GPT-6.2 Astra & Sol',
+        date: 'Nov 17, 2026',
+        category: 'coding',
+        categoryLabel: 'Coding & Models',
+        featured: true,
+        pricingTier: 'paid',
+        pricingBadge: 'Paid',
+        pricingDetail: 'Included in ChatGPT Plus, Pro, Business, Enterprise, and Edu plans in ChatGPT Work and Codex; metered API access via gpt-6.2-astra and gpt-6.2-sol.',
+        oneLine: "Upgrades OpenAI's flagship work and coding lineup—Astra traces multi-service bugs and builds template-matched decks, while Sol boosts everyday coding and writing throughput.",
+        usefulFor: 'Software engineers, researchers, and knowledge workers',
+        url: 'https://developers.openai.com/codex/whats-new/gpt-62-astra-sol',
+        highlight: 'Supports Ultrafast mode in the Responses API and mid-turn reasoning effort switching without breaking prompt cache.',
+        initialVotes: 14
       },
       {
-            "id": "gpt-6-protein-design",
-            "name": "GPT-6 Models",
-            "date": "Nov 24, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid API",
-            "pricingDetail": "Access details depend on enterprise OpenAI tier and API availability.",
-            "oneLine": "OpenAI's latest models demonstrate intrinsic protein-design capabilities, successfully designing structures and sequences using reasoning and code.",
-            "usefulFor": "Biologists, researchers, and computational scientists",
-            "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-            "highlight": "Marks a major leap forward in AI-driven biomedical research and molecular design.",
-            "initialVotes": 13
+        id: 'gemini-4-neon',
+        name: 'Gemini 4 Neon',
+        date: 'Nov 18, 2026',
+        category: 'coding',
+        categoryLabel: 'Coding & Models',
+        featured: false,
+        pricingTier: 'paid',
+        pricingBadge: 'Paid',
+        pricingDetail: 'Available to Google AI Pro and Ultra subscribers in the Gemini app and Google Antigravity, and via the Gemini API at $3 per 1M input tokens and $15 per 1M output tokens.',
+        oneLine: 'Delivers frontier reasoning (#3 on Artificial Analysis Intelligence Index) with a unified 1M-token context and decode window, 4 thinking levels, and fast coding/cyber execution.',
+        usefulFor: 'Enterprise developers, ML/data engineers, and security teams',
+        url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
+        highlight: 'Sits between Carbon and Hydrogen, matching or beating Carbon quality at 3x the speed and 60% of the cost.',
+        initialVotes: 11
       },
       {
-            "id": "google-search-personal-intelligence",
-            "name": "Google Search Personal Intelligence",
-            "date": "Nov 23, 2026",
-            "category": "productivity",
-            "categoryLabel": "Productivity & Writing",
-            "accent": "from-emerald-500/20 to-lime-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Available by opting in to connect personal Google tools.",
-            "oneLine": "Connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode for more tailored Google Search responses.",
-            "usefulFor": "Everyday Google users seeking contextual search assistance",
-            "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-            "highlight": "Brings deeply personalized cross-app context directly into everyday web searches.",
-            "initialVotes": 12
+        id: 'glm-5-4',
+        name: 'Z.ai GLM-5.4',
+        date: 'Nov 23, 2026',
+        category: 'coding',
+        categoryLabel: 'Coding & Models',
+        featured: false,
+        pricingTier: 'paid',
+        pricingBadge: 'Paid',
+        pricingDetail: 'Live now for GLM Coding Plan subscribers in ZCode, Z.ai Chat, and Claude Code (glm-5.4[1m]); API pricing and open weights planned after safety evaluation.',
+        oneLine: "Introduces Z.ai's first Loop Transformer flagship (~750B parameters running 28 layers twice per pass) with vision input and a 1M-token context window for generalized coding and CAD/3D scripting.",
+        usefulFor: 'Developers looking for a thorough second-pass security and code reviewer',
+        url: 'https://www.datacamp.com/blog/glm-5-4',
+        highlight: 'Independent reviewers found it surfaced subtle security bugs missed by other models—best used with explicit High effort.',
+        initialVotes: 6
       },
       {
-            "id": "olmicro",
-            "name": "Olmicro",
-            "date": "Nov 30, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Open-source release available on Hugging Face.",
-            "oneLine": "Small, efficient hybrid models built completely in the open by Allen AI.",
-            "usefulFor": "Open-source developers and researchers building efficient edge applications",
-            "url": "https://huggingface.co/blog/allenai/olmicro",
-            "highlight": "Provides an accessible, open alternative for lightweight hybrid model deployment.",
-            "initialVotes": 11
+        id: 'coderabbit-verify',
+        name: 'CodeRabbit Verify',
+        date: 'Nov 18, 2026',
+        category: 'coding',
+        categoryLabel: 'Coding & Models',
+        featured: false,
+        pricingTier: 'free',
+        pricingBadge: 'Free Beta',
+        pricingDetail: 'PR test runs, full-repo journey runs, and CodeRabbit Agent fixes are free during the public beta, ahead of paid tiers in Q1 2027.',
+        oneLine: 'Spins up isolated sandboxes to autonomously test a running app against pull-request changes and user journeys, then packages recordings and logs for one-click agent fixes.',
+        usefulFor: 'Engineering and QA teams keeping pace with AI-generated code',
+        url: 'https://www.coderabbit.ai/blog/introducing-coderabbit-verify',
+        highlight: 'Catches end-to-end workflow bugs that unit tests miss and exports Markdown handoffs to any coding agent.',
+        initialVotes: 9
       },
       {
-            "id": "granite-docling-v2",
-            "name": "Granite Docling V2",
-            "date": "Nov 30, 2026",
-            "category": "images-video",
-            "categoryLabel": "Images & Worlds",
-            "accent": "from-orange-500/20 to-rose-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Available via open-source model releases.",
-            "oneLine": "Compact Vision-Language Models designed specifically for end-to-end document conversion.",
-            "usefulFor": "Developers and data engineers handling automated document parsing and OCR",
-            "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-            "highlight": "Streamlines complex document parsing tasks using efficient vision-language architectures.",
-            "initialVotes": 10
+        id: 'mai-image-2-7',
+        name: 'MAI Image 2.7, 2.7 Flash & Canvas',
+        date: 'Nov 17, 2026',
+        category: 'images-video',
+        categoryLabel: 'Images & Worlds',
+        featured: false,
+        pricingTier: 'paid',
+        pricingBadge: 'Paid',
+        pricingDetail: 'Public preview on Microsoft Foundry and partner platforms (fal, OpenRouter, Vercel) at ~$35 per 1,000 images for 2.7 and ~$10 per 1,000 images for 2.7 Flash.',
+        oneLine: "Launches Microsoft AI's #1-ranked image editing model (AA-Image-Editing v2.1) with transparent background output, multi-step edit consistency, and the interactive Canvas workspace in MAI Labs.",
+        usefulFor: 'E-commerce teams, product designers, and high-volume creative pipelines',
+        url: 'https://microsoft.ai/news/introducing-mai-image-2-7/',
+        highlight: 'Native transparent backgrounds eliminate manual cutout steps, at roughly one-fifth the API cost of top competitors.',
+        initialVotes: 8
       },
       {
-            "id": "shirudo",
-            "name": "Shirudo",
-            "date": "Nov 23, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Open-source runtime released jointly by OpenAI and Cisco.",
-            "oneLine": "An open-source runtime for Linux that helps teams protect running systems while deploying patches.",
-            "usefulFor": "DevOps engineers, sysadmins, and cybersecurity professionals",
-            "url": "https://openai.com/index/introducing-shirudo",
-            "highlight": "Enhances enterprise Linux security during active patch deployment cycles.",
-            "initialVotes": 9
+        id: 'genie-4',
+        name: 'Genie 4 & Project Genie',
+        date: 'Nov 18–19, 2026',
+        category: 'images-video',
+        categoryLabel: 'Images & Worlds',
+        featured: false,
+        pricingTier: 'paid',
+        pricingBadge: 'Paid',
+        pricingDetail: 'Rolling out in Project Genie for eligible Google AI Ultra subscribers (waitlist for AI Pro), and GA on the Gemini Interactions API at ~$0.10/sec of video with audio ($1.50/$17.50 per 1M input/video-output tokens).',
+        oneLine: 'Streams real-time, steerable 24 fps interactive 3D worlds with synchronized 48 kHz stereo audio that you can edit mid-session using natural-language prompts.',
+        usefulFor: 'Game prototypers, simulation researchers, and interactive media creators',
+        url: 'https://aistudio.google.com/docs/changelog',
+        highlight: 'Steer live with WASD/arrow keys and change weather or add characters on the fly without restarting.',
+        initialVotes: 12
+      },
+      {
+        id: 'chatgpt-space',
+        name: 'ChatGPT Space (Plus) & Live Dictation',
+        date: 'Nov 18–20, 2026',
+        category: 'productivity',
+        categoryLabel: 'Productivity & Writing',
+        featured: false,
+        pricingTier: 'free',
+        pricingBadge: 'Free & Paid',
+        pricingDetail: 'Live Dictation is rolling out globally to all ChatGPT plans including Free; ChatGPT Space requires Plus, Pro, Business, or Enterprise.',
+        oneLine: 'Brings collaborative, auto-updating interactive Pages and slide decks in ChatGPT Space to Plus users globally, alongside real-time streaming Live Dictation with no 10-minute cap.',
+        usefulFor: 'Teams, students, and everyday ChatGPT users organizing shared projects or dictating on the go',
+        url: 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes',
+        highlight: 'Pages in Space can automatically refresh from connected apps like Slack, and mobile gets a customizable tab bar.',
+        initialVotes: 10
+      },
+      {
+        id: 'qwen4-max',
+        name: 'Qwen4-Max',
+        date: 'Nov 16, 2026',
+        category: 'productivity',
+        categoryLabel: 'Productivity & Writing',
+        featured: false,
+        pricingTier: 'paid',
+        pricingBadge: 'Paid API',
+        pricingDetail: 'API-only at $1.50 per 1M input tokens and $4.50 per 1M output tokens ($0.075 cache reads), with a 30% introductory serverless discount on Together AI.',
+        oneLine: "Opens Alibaba's 2.4T-parameter sparse MoE flagship (71B active) as a unified text, image, and video API with a 1M-token context window and up to 393K output tokens.",
+        usefulFor: 'Teams automating document generation, video Q&A, and batch workflows on a budget',
+        url: 'https://local-ai-zone.github.io/blog/qwen-4-deep-dive.html',
+        highlight: 'No weights published (API-only shift for Alibaba), but undercuts frontier rivals sharply on cost per task.',
+        initialVotes: 5
       }
-];
+    ];
 
     function getCardVisual(category, index) {
       if (category === 'coding') {

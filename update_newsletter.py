@@ -284,6 +284,11 @@ def update_html_tools(html_path: str, tools: list[dict], date_range_label: str) 
         f"({date_range_label})",
         new_content,
     )
+    new_content = re.sub(
+        r"<title>The Monday Drop — .*?</title>",
+        f"<title>The Monday Drop — {date_range_label}</title>",
+        new_content,
+    )
 
     # Update category pill counts dynamically
     counts = {

@@ -55,37 +55,40 @@ def extract_tools_from_html(html_path: str) -> list[dict]:
 
 
 def build_messages(tools: list[dict], newsletter_url: str = "") -> list[str]:
-    """Build one or more GroupMe messages under the 1,000-character limit."""
+    """Build Message 1 (webpage link) + Message 2 (single compact newsletter under 1,000 chars)."""
+    messages: list[str] = []
+
     if newsletter_url:
-        header = f"🌐 {newsletter_url}\n\n📌 The Monday Drop — Weekly AI & Tech Launches\n"
-    else:
-        header = "📌 The Monday Drop — Weekly AI & Tech Launches\n"
+        messages.append(newsletter_url.strip())
 
-    chunks: list[str] = []
-    current = header.strip()
+    header = "📌 The Monday Drop — This Week's AI Launches"
+    footer = "Full links & details in the deck above 👆"
+    max_body = 980 - len(header) - len(footer) - 4
 
+    # Try progressively tighter 1-line summary lengths so all tools fit in ONE message
+    for max_line in (95, 75, 58, 42):
+        lines = []
+        for idx, tool in enumerate(tools, start=1):
+            tag = "🔥 " if tool["featured"] else ""
+            summary = tool["oneLine"].strip()
+            if len(summary) > max_line:
+                summary = summary[: max_line - 1].rstrip(" ,;:-") + "…"
+            lines.append(f"{idx}. {tag}{tool['name']} ({tool['pricingBadge']}) — {summary}")
+        body = "\n".join(lines)
+        if len(body) <= max_body:
+            messages.append(f"{header}\n\n{body}\n\n{footer}")
+            return messages
+
+    # Fallback if there are many tools: keep as many as fit cleanly in one message
+    kept = []
     for idx, tool in enumerate(tools, start=1):
-        tag = "🔥 #1: " if tool["featured"] else ""
-        entry = (
-            f"\n\n{idx}. {tag}{tool['name']} ({tool['pricingBadge']})\n"
-            f"{tool['oneLine']}\n"
-            f"🔗 {tool['url']}"
-        )
-        if len(current) + len(entry) > MAX_GROUPME_CHARS:
-            chunks.append(current)
-            current = f"📌 The Monday Drop (cont.){entry}"
-        else:
-            current += entry
-
-    footer = "\n\nReply with which one you're trying first!"
-    if len(current) + len(footer) <= MAX_GROUPME_CHARS:
-        current += footer
-    else:
-        chunks.append(current)
-        current = footer.strip()
-
-    chunks.append(current)
-    return chunks
+        tag = "🔥 " if tool["featured"] else ""
+        summary = tool["oneLine"].strip()[:45].rstrip(" ,;:-") + "…"
+        candidate = f"{idx}. {tag}{tool['name']} ({tool['pricingBadge']}) — {summary}"
+        if len("\n".join(kept + [candidate])) <= max_body:
+            kept.append(candidate)
+    messages.append(f"{header}\n\n" + "\n".join(kept) + f"\n\n{footer}")
+    return messages
 
 
 def post_message(bot_id: str, text: str) -> None:
