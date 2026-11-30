@@ -3,7 +3,7 @@ name: Weekly GroupMe Newsletter Drop
 on:
   schedule:
     # Runs every Monday at 15:00 UTC (9:00 AM CST / 10:00 AM CDT)
-    - cron: "0 15 * * 1"
+    - cron: "17 15 * * 1"
   workflow_dispatch:
     # Lets you trigger a run manually from the GitHub Actions tab
 
