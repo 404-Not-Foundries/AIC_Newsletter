@@ -2,13 +2,14 @@ name: Weekly GroupMe Newsletter Drop
 
 on:
   schedule:
-    # Runs every Monday at 15:00 UTC (9:00 AM CST / 10:00 AM CDT)
+    # Off-peak Monday 15:17 UTC (9:17 AM CST / 10:17 AM CDT) to avoid :00 queue drops
     - cron: "17 15 * * 1"
   workflow_dispatch:
     # Lets you trigger a run manually from the GitHub Actions tab
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   update-and-post:
@@ -38,6 +39,11 @@ jobs:
           else
             echo "No changes to index.html"
           fi
+
+      - name: Trigger GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
 
       - name: Post weekly roundup to GroupMe
         env:
