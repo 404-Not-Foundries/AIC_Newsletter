@@ -136,7 +136,7 @@ def fetch_recent_items(days: int = 8) -> list[dict]:
                     "url": link,
                 })
 
-    return items[:60]
+    return items[:35]
 
 
 def curate_with_gemini(api_key: str, feed_items: list[dict]) -> list[dict]:
@@ -189,7 +189,7 @@ Articles:
             )
             try:
                 print(f"Trying {model_name} (attempt {attempt})...")
-                with urllib.request.urlopen(req, timeout=60) as resp:
+                with urllib.request.urlopen(req, timeout=90) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as err:
@@ -202,6 +202,11 @@ Articles:
                 if err.code == 404:
                     break
                 raise last_err from err
+            except (TimeoutError, urllib.error.URLError, OSError) as err:
+                last_err = RuntimeError(f"{model_name} network/timeout error: {err}")
+                print(f"Timeout/network error on {model_name}, retrying...", file=sys.stderr)
+                time.sleep(3 * attempt)
+                continue
         if data is not None:
             break
 
