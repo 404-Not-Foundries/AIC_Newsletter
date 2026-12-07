@@ -2,7 +2,7 @@ name: Weekly GroupMe Newsletter Drop
 
 on:
   schedule:
-    # Off-peak Monday 15:17 UTC (9:17 AM CST / 10:17 AM CDT) to avoid :00 queue drops
+    # Runs every Monday at 15:17 UTC (9:17 AM CST / 10:17 AM CDT)
     - cron: "17 15 * * 1"
   workflow_dispatch:
     # Lets you trigger a run manually from the GitHub Actions tab
@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
   pages: write
+
+concurrency:
+  group: weekly-newsletter-drop
+  cancel-in-progress: false
 
 jobs:
   update-and-post:
@@ -23,21 +27,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch weekly AI tools and update index.html
+      - name: Fetch weekly AI tools and update tools.json
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 update_newsletter.py
 
-      - name: Commit updated index.html to main
+      - name: Commit updated tools.json to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add tools.json
           if ! git diff --cached --quiet; then
             git commit -m "Update weekly newsletter ($(date -u +'%Y-%m-%d'))"
             git push
           else
-            echo "No changes to index.html"
+            echo "No changes to tools.json"
           fi
 
       - name: Trigger GitHub Pages rebuild
