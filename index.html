@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Monday Drop — Nov 16–23, 2026</title>
+  <title>The Monday Drop — Nov 30–Dec 07, 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -308,7 +308,7 @@
           <div class="space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider glass-pill text-zinc-600 dark:text-zinc-300">
               <span class="h-1.5 w-1.5 rounded-full bg-[#0071E3]"></span>
-              <span>Weekly Product &amp; Tool Digest · Nov 23–Nov 30, 2026</span>
+              <span>Weekly Product &amp; Tool Digest · Nov 30–Dec 07, 2026, 2026</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-normal leading-[1.03] text-[#1D1D1F] dark:text-white">
               Eight releases worth your attention this week.
@@ -377,16 +377,16 @@
       <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div id="categoryFilters" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by category">
           <button type="button" data-cat="all" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            All (6)
+            All (7)
           </button>
           <button type="button" data-cat="coding" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
             Coding &amp; Models (3)
           </button>
           <button type="button" data-cat="images-video" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Images &amp; Worlds (1)
+            Images &amp; Worlds (0)
           </button>
           <button type="button" data-cat="productivity" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Productivity &amp; Writing (2)
+            Productivity &amp; Writing (4)
           </button>
         </div>
 
@@ -464,7 +464,7 @@
   </main>
 
   <footer class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 border-t border-black/5 dark:border-white/10 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-    <span class="font-mono">The Monday Drop · Issue #04 (Nov 23–Nov 30, 2026)</span>
+    <span class="font-mono">The Monday Drop · Issue #04 (Nov 30–Dec 07, 2026)</span>
     <span>Curated from official release notes &amp; announcements.</span>
   </footer>
 
@@ -476,106 +476,123 @@
   <script>
     const TOOLS = [
       {
-            "id": "amazon-quick-docs-sheets-slides",
-            "name": "Amazon Quick Docs, Sheets, and Slides",
-            "date": "Nov 30, 2026",
+            "id": "cohere-transcription-nano",
+            "name": "Cohere Transcription & Nano",
+            "date": "Dec 07, 2026",
             "category": "productivity",
             "categoryLabel": "Productivity & Writing",
             "accent": "from-emerald-500/20 to-lime-500/20",
             "featured": true,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid",
-            "pricingDetail": "Part of Amazon's agentic AI workspace updates for AWS Quick.",
-            "oneLine": "Amazon Web Services introduced AI-native Docs, Sheets, and Slides to challenge Microsoft and Google in the enterprise productivity space.",
-            "usefulFor": "Enterprise professionals and teams looking for agentic workspace alternatives",
-            "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-            "highlight": "Amazon enters the core office suite market directly with new AI-native collaboration apps.",
+            "pricingTier": "free",
+            "pricingBadge": "Free",
+            "pricingDetail": "Released as an open-source transcription model update alongside a lightweight nano variant.",
+            "oneLine": "Updates Cohere's open-source speech-to-text model with a smaller nano version and a speech-cleaning mode tailored for dictation.",
+            "usefulFor": "Developers, voice app builders, and dictation users",
+            "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+            "highlight": "Adds cleaner dictation output and a compact nano option for lighter deployments.",
             "initialVotes": 14
       },
       {
-            "id": "gpt-6-protein-design",
-            "name": "GPT-6 Models",
-            "date": "Nov 24, 2026",
+            "id": "gemini-api-mid-conversation",
+            "name": "Gemini API Mid-Conversation Instructions",
+            "date": "Dec 03, 2026",
             "category": "coding",
             "categoryLabel": "Coding & Models",
             "accent": "from-blue-500/20 to-indigo-500/20",
             "featured": false,
             "pricingTier": "paid",
             "pricingBadge": "Paid API",
-            "pricingDetail": "Access details depend on enterprise OpenAI tier and API availability.",
-            "oneLine": "OpenAI's latest models demonstrate intrinsic protein-design capabilities, successfully designing structures and sequences using reasoning and code.",
-            "usefulFor": "Biologists, researchers, and computational scientists",
-            "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-            "highlight": "Marks a major leap forward in AI-driven biomedical research and molecular design.",
+            "pricingDetail": "Available to developers building with the Gemini API; pricing follows standard Gemini API usage terms.",
+            "oneLine": "Lets developers update system instructions and tools mid-conversation without invalidating their prompt cache.",
+            "usefulFor": "AI engineers and agentic workflow developers",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "highlight": "Allows multi-turn agents to adapt rules and tools dynamically while keeping cached context intact.",
             "initialVotes": 13
       },
       {
-            "id": "google-search-personal-intelligence",
-            "name": "Google Search Personal Intelligence",
-            "date": "Nov 23, 2026",
+            "id": "chatgpt-salesforce-plugin",
+            "name": "ChatGPT & Dots Salesforce Integration",
+            "date": "Dec 02, 2026",
+            "category": "productivity",
+            "categoryLabel": "Productivity & Writing",
+            "accent": "from-emerald-500/20 to-lime-500/20",
+            "featured": false,
+            "pricingTier": "paid",
+            "pricingBadge": "Paid",
+            "pricingDetail": "Accessible through the updated Salesforce plugin for ChatGPT and dots under OpenAI and Salesforce customer accounts.",
+            "oneLine": "Brings Salesforce sales, marketing, and revenue operations workflows directly into ChatGPT and dots.",
+            "usefulFor": "Sales, marketing, and revenue operations teams",
+            "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+            "highlight": "Connects enterprise CRM workflows directly inside ChatGPT and dots for faster go-to-market execution.",
+            "initialVotes": 12
+      },
+      {
+            "id": "intuit-openai-nightfalcon",
+            "name": "NightFalcon",
+            "date": "Dec 03, 2026",
+            "category": "coding",
+            "categoryLabel": "Coding & Models",
+            "accent": "from-blue-500/20 to-indigo-500/20",
+            "featured": false,
+            "pricingTier": "paid",
+            "pricingBadge": "Paid",
+            "pricingDetail": "Developed jointly by Intuit and OpenAI for enterprise security operations; commercial pricing is not publicly disclosed.",
+            "oneLine": "Combines Intuit's business context with OpenAI's cyber capabilities to automate security investigations and guide remediation.",
+            "usefulFor": "Enterprise security operations and IT teams",
+            "url": "https://openai.com/business/customer-stories/intuit",
+            "highlight": "Demonstrates how domain-specific business context can pair with frontier AI to speed up cyber remediation.",
+            "initialVotes": 11
+      },
+      {
+            "id": "chatgpt-enterprise-california",
+            "name": "ChatGPT Enterprise for California Public Servants",
+            "date": "Dec 04, 2026",
+            "category": "productivity",
+            "categoryLabel": "Productivity & Writing",
+            "accent": "from-emerald-500/20 to-lime-500/20",
+            "featured": false,
+            "pricingTier": "paid",
+            "pricingBadge": "Paid",
+            "pricingDetail": "Eligible California state and local agencies receive ChatGPT Enterprise with no monthly platform fee per user and 50% off usage upon requesting a quote.",
+            "oneLine": "Expands enterprise AI access across California state and local government agencies with discounted usage-based pricing.",
+            "usefulFor": "California state and local government agencies",
+            "url": "https://openai.com/index/expanding-ai-access-california-government",
+            "highlight": "Removes per-seat monthly platform fees to lower barriers for public-sector AI adoption.",
+            "initialVotes": 10
+      },
+      {
+            "id": "google-kaggle-eval-intensive",
+            "name": "Google & Kaggle AI Evaluation Intensive",
+            "date": "Dec 07, 2026",
+            "category": "coding",
+            "categoryLabel": "Coding & Models",
+            "accent": "from-blue-500/20 to-indigo-500/20",
+            "featured": false,
+            "pricingTier": "free",
+            "pricingBadge": "Free",
+            "pricingDetail": "Registration is open through Google and Kaggle with no stated fee for the 5-day course.",
+            "oneLine": "A 5-day intensive training program from Google and Kaggle focused on evaluating AI systems.",
+            "usefulFor": "ML engineers, data scientists, and AI developers",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+            "highlight": "Equips practitioners with structured evaluation skills as reliable testing becomes critical for production AI.",
+            "initialVotes": 9
+      },
+      {
+            "id": "google-search-training-control",
+            "name": "Google Search Services History AI Control",
+            "date": "Nov 30, 2026",
             "category": "productivity",
             "categoryLabel": "Productivity & Writing",
             "accent": "from-emerald-500/20 to-lime-500/20",
             "featured": false,
             "pricingTier": "free",
             "pricingBadge": "Free",
-            "pricingDetail": "Available by opting in to connect personal Google tools.",
-            "oneLine": "Connect Google Wallet, Drive, and the Gemini app to Personal Intelligence in AI Mode for more tailored Google Search responses.",
-            "usefulFor": "Everyday Google users seeking contextual search assistance",
-            "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-            "highlight": "Brings deeply personalized cross-app context directly into everyday web searches.",
-            "initialVotes": 12
-      },
-      {
-            "id": "olmicro",
-            "name": "Olmicro",
-            "date": "Nov 30, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Open-source release available on Hugging Face.",
-            "oneLine": "Small, efficient hybrid models built completely in the open by Allen AI.",
-            "usefulFor": "Open-source developers and researchers building efficient edge applications",
-            "url": "https://huggingface.co/blog/allenai/olmicro",
-            "highlight": "Provides an accessible, open alternative for lightweight hybrid model deployment.",
-            "initialVotes": 11
-      },
-      {
-            "id": "granite-docling-v2",
-            "name": "Granite Docling V2",
-            "date": "Nov 30, 2026",
-            "category": "images-video",
-            "categoryLabel": "Images & Worlds",
-            "accent": "from-orange-500/20 to-rose-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Available via open-source model releases.",
-            "oneLine": "Compact Vision-Language Models designed specifically for end-to-end document conversion.",
-            "usefulFor": "Developers and data engineers handling automated document parsing and OCR",
-            "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-            "highlight": "Streamlines complex document parsing tasks using efficient vision-language architectures.",
-            "initialVotes": 10
-      },
-      {
-            "id": "shirudo",
-            "name": "Shirudo",
-            "date": "Nov 23, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Open-source runtime released jointly by OpenAI and Cisco.",
-            "oneLine": "An open-source runtime for Linux that helps teams protect running systems while deploying patches.",
-            "usefulFor": "DevOps engineers, sysadmins, and cybersecurity professionals",
-            "url": "https://openai.com/index/introducing-shirudo",
-            "highlight": "Enhances enterprise Linux security during active patch deployment cycles.",
-            "initialVotes": 9
+            "pricingDetail": "Included at no cost within Google account privacy settings for users of Search, Maps, and Shopping.",
+            "oneLine": "Lets users opt out of having their Search, Maps, and Shopping activity used for AI model training without deleting their history.",
+            "usefulFor": "Everyday Google Search, Maps, and Shopping users",
+            "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+            "highlight": "Separates personal history convenience from AI training consent for mainstream Google users.",
+            "initialVotes": 8
       }
 ];
 
