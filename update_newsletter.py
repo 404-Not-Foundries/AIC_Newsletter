@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-Fetch the past 7 days of AI & tech launches from public RSS/Atom feeds,
-curate 5-8 notable tools with Gemini 4 Hydrogen (Free Tier compatible),
-and update the TOOLS array + date range inside index.html while preserving
-the full 3D glassmorphic design.
+Fetch the past 8 days of AI & tech launches from public RSS/Atom feeds,
+curate 5-8 notable tools with Gemini (Free Tier compatible),
+and write the structured edition data to tools.json.
 
 Environment variables:
   GEMINI_API_KEY   (required) Google AI Studio API key
-  HTML_PATH        (optional) Path to index.html (defaults to "index.html")
+  DATA_PATH        (optional) Path to JSON output (defaults to "tools.json")
 """
 
 import datetime as dt
@@ -15,6 +14,7 @@ import email.utils
 import html
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -25,8 +25,11 @@ import xml.etree.ElementTree as ET
 GEMINI_MODELS = [
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
+    "gemini-4-neon",
     "gemini-3.6-flash",
+    "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
 ]
 
 RSS_FEEDS = [
@@ -81,7 +84,10 @@ def fetch_recent_items(days: int = 8) -> list[dict]:
     for source_name, feed_url in RSS_FEEDS:
         req = urllib.request.Request(
             feed_url,
-            headers={"User-Agent": "AIC-Newsletter-Bot/1.0"},
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; AIC-Newsletter/1.0; +https://404-not-foundries.github.io/AIC_Newsletter/)",
+                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml",
+            },
         )
         try:
             with urllib.request.urlopen(req, timeout=15) as resp:
@@ -95,7 +101,6 @@ def fetch_recent_items(days: int = 8) -> list[dict]:
         except ET.ParseError:
             continue
 
-        # Handle RSS <item> and Atom <entry>
         entries = root.findall(".//item")
         is_atom = False
         if not entries:
@@ -172,41 +177,53 @@ Articles:
     last_err = None
     body_bytes = json.dumps(payload).encode("utf-8")
 
-    for model_name in GEMINI_MODELS:
-        endpoint = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model_name}:generateContent"
-        )
-        for attempt in range(1, 3):
-            req = urllib.request.Request(
-                endpoint,
-                data=body_bytes,
-                headers={
-                    "Content-Type": "application/json",
-                    "x-goog-api-key": api_key,
-                },
-                method="POST",
+    # Run up to 2 full passes across all models with exponential backoff to ride out 503 demand spikes
+    for pass_num in range(1, 3):
+        if pass_num > 1:
+            cooldown = 35 + random.uniform(0, 10)
+            print(f"All models busy on pass 1; waiting {cooldown:.1f}s before pass 2...", file=sys.stderr)
+            time.sleep(cooldown)
+
+        for model_name in GEMINI_MODELS:
+            endpoint = (
+                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model_name}:generateContent"
             )
-            try:
-                print(f"Trying {model_name} (attempt {attempt})...")
-                with urllib.request.urlopen(req, timeout=90) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                break
-            except urllib.error.HTTPError as err:
-                body = err.read().decode("utf-8", errors="replace")
-                last_err = RuntimeError(f"{model_name} HTTP {err.code}: {body}")
-                if err.code in (429, 500, 503, 504):
-                    print(f"Transient {err.code} on {model_name}, retrying...", file=sys.stderr)
-                    time.sleep(3 * attempt)
-                    continue
-                if err.code == 404:
+            for attempt in range(1, 3):
+                req = urllib.request.Request(
+                    endpoint,
+                    data=body_bytes,
+                    headers={
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": api_key,
+                    },
+                    method="POST",
+                )
+                try:
+                    print(f"[Pass {pass_num}] Trying {model_name} (attempt {attempt})...")
+                    with urllib.request.urlopen(req, timeout=90) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
                     break
-                raise last_err from err
-            except (TimeoutError, urllib.error.URLError, OSError) as err:
-                last_err = RuntimeError(f"{model_name} network/timeout error: {err}")
-                print(f"Timeout/network error on {model_name}, retrying...", file=sys.stderr)
-                time.sleep(3 * attempt)
-                continue
+                except urllib.error.HTTPError as err:
+                    body = err.read().decode("utf-8", errors="replace")
+                    last_err = RuntimeError(f"{model_name} HTTP {err.code}: {body}")
+                    if err.code in (429, 500, 503, 504):
+                        wait_s = (6 * attempt) + random.uniform(1, 4)
+                        print(f"Transient {err.code} on {model_name}, retrying in {wait_s:.1f}s...", file=sys.stderr)
+                        time.sleep(wait_s)
+                        continue
+                    if err.code in (400, 403, 404):
+                        # Model unavailable on this key/tier; move immediately to next model
+                        break
+                    raise last_err from err
+                except (TimeoutError, urllib.error.URLError, OSError) as err:
+                    last_err = RuntimeError(f"{model_name} network/timeout error: {err}")
+                    wait_s = (6 * attempt) + random.uniform(1, 4)
+                    print(f"Timeout/network error on {model_name}, retrying in {wait_s:.1f}s...", file=sys.stderr)
+                    time.sleep(wait_s)
+                    continue
+            if data is not None:
+                break
         if data is not None:
             break
 
@@ -228,7 +245,6 @@ Articles:
         cat_label, accent = CATEGORY_META[cat]
         url = t.get("url", "")
         if url not in allowed_urls:
-            # Keep only verified URLs from our fetched feeds
             continue
         cleaned.append({
             "id": re.sub(r"[^a-z0-9-]", "-", str(t.get("id", f"tool-{idx+1}")).lower()).strip("-") or f"tool-{idx+1}",
@@ -253,57 +269,15 @@ Articles:
     return cleaned
 
 
-def update_html_tools(html_path: str, tools: list[dict], date_range_label: str) -> None:
-    with open(html_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    tools_json = json.dumps(tools, indent=6, ensure_ascii=False)
-    new_content, count = re.subn(
-        r"const TOOLS = \[.*?\];",
-        f"const TOOLS = {tools_json};",
-        content,
-        count=1,
-        flags=re.DOTALL,
-    )
-    if count != 1:
-        raise RuntimeError("Could not locate `const TOOLS = [...];` in HTML file.")
-
-    # Update date range labels in title, header, hero, and footer
-    new_content = re.sub(
-        r"Issue #\d+ · [A-Za-z]+ \d+[–-](?:[A-Za-z]+ )?\d+, \d{4}",
-        f"Weekly Edition · {date_range_label}",
-        new_content,
-    )
-    new_content = re.sub(
-        r"Weekly Product &amp; Tool Digest · [A-Za-z]+ \d+[–-](?:[A-Za-z]+ )?\d+",
-        f"Weekly Product &amp; Tool Digest · {date_range_label}",
-        new_content,
-    )
-    new_content = re.sub(
-        r"\([A-Za-z]+ \d+[–-](?:[A-Za-z]+ )?\d+, \d{4}\)",
-        f"({date_range_label})",
-        new_content,
-    )
-    new_content = re.sub(
-        r"<title>The Monday Drop — .*?</title>",
-        f"<title>The Monday Drop — {date_range_label}</title>",
-        new_content,
-    )
-
-    # Update category pill counts dynamically
-    counts = {
-        "all": len(tools),
-        "coding": sum(1 for t in tools if t["category"] == "coding"),
-        "images-video": sum(1 for t in tools if t["category"] == "images-video"),
-        "productivity": sum(1 for t in tools if t["category"] == "productivity"),
+def write_tools_json(data_path: str, tools: list[dict], date_range_label: str, updated_at: str) -> None:
+    payload = {
+        "issueLabel": date_range_label,
+        "updatedAt": updated_at,
+        "tools": tools,
     }
-    new_content = re.sub(r"All \(\d+\)", f"All ({counts['all']})", new_content)
-    new_content = re.sub(r"Coding &amp; Models \(\d+\)", f"Coding &amp; Models ({counts['coding']})", new_content)
-    new_content = re.sub(r"Images &amp; Worlds \(\d+\)", f"Images &amp; Worlds ({counts['images-video']})", new_content)
-    new_content = re.sub(r"Productivity &amp; Writing \(\d+\)", f"Productivity &amp; Writing ({counts['productivity']})", new_content)
-
-    with open(html_path, "w", encoding="utf-8") as f:
-        f.write(new_content)
+    with open(data_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
 
 def main() -> int:
@@ -312,27 +286,24 @@ def main() -> int:
         print("Error: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
 
-    html_path = os.environ.get("HTML_PATH", "index.html")
-    if not os.path.exists(html_path):
-        print(f"Error: {html_path} not found.", file=sys.stderr)
-        return 1
+    data_path = os.environ.get("DATA_PATH", "tools.json")
 
     print("Fetching recent AI & tech articles from RSS feeds...")
     items = fetch_recent_items(days=8)
     print(f"Fetched {len(items)} recent items.")
     if len(items) < 5:
-        print("Not enough recent items fetched; keeping existing index.html.", file=sys.stderr)
+        print("Not enough recent items fetched; keeping existing tools.json.", file=sys.stderr)
         return 0
 
-    print("Curating top launches with Gemini 4 Hydrogen...")
+    print("Curating top launches with Gemini...")
     tools = curate_with_gemini(api_key, items)
 
     today = dt.datetime.now(dt.timezone.utc)
     week_ago = today - dt.timedelta(days=7)
     date_label = f"{week_ago.strftime('%b %d')}–{today.strftime('%b %d, %Y')}"
 
-    update_html_tools(html_path, tools, date_label)
-    print(f"Updated {html_path} with {len(tools)} tools for {date_label}.")
+    write_tools_json(data_path, tools, date_label, today.strftime("%Y-%m-%d"))
+    print(f"Updated {data_path} with {len(tools)} tools for {date_label}.")
     return 0
 
 
