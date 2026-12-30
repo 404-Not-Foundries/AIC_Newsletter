@@ -1,9 +1,6 @@
 name: Weekly GroupMe Newsletter Drop
 
 on:
-  schedule:
-    # Runs every Monday at 15:17 UTC (9:17 AM CST / 10:17 AM CDT)
-    - cron: "17 15 * * 1"
   workflow_dispatch:
     inputs:
       test_only:
@@ -30,7 +27,7 @@ jobs:
         run: echo 'Scheduler dispatch received; no publishing performed.'
 
   update-and-post:
-    if: ${{ github.event_name == 'schedule' || !inputs.test_only }}
+    if: ${{ !inputs.test_only }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
