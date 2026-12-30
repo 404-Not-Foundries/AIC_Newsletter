@@ -5,7 +5,11 @@ on:
     # Runs every Monday at 15:17 UTC (9:17 AM CST / 10:17 AM CDT)
     - cron: "17 15 * * 1"
   workflow_dispatch:
-    # Lets you trigger a run manually from the GitHub Actions tab
+    inputs:
+      test_only:
+        description: 'Validate the scheduler without updating or publishing the newsletter'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,7 +20,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scheduler-smoke-test:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_only }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm safe dispatch
+        run: echo 'Scheduler dispatch received; no publishing performed.'
+
   update-and-post:
+    if: ${{ github.event_name == 'schedule' || !inputs.test_only }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
