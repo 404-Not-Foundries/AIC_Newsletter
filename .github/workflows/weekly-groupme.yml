@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run newsletter regression tests
+        run: python3 -m unittest -v test_newsletter.py
+
       - name: Fetch weekly AI tools and update tools.json
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -41,7 +44,8 @@ jobs:
             git commit -m "Update weekly newsletter ($(date -u +'%Y-%m-%d'))"
             git push
           else
-            echo "No changes to tools.json"
+            echo "::error::No new edition generated; refusing to publish."
+            exit 1
           fi
 
       - name: Trigger GitHub Pages rebuild

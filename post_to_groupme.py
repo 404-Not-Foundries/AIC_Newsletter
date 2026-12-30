@@ -5,12 +5,12 @@ Post the weekly AI tools roundup to a GroupMe chat via the GroupMe Bot API.
 Environment variables:
   GROUPME_BOT_ID   (required) Your GroupMe Bot ID from https://dev.groupme.com/bots
   NEWSLETTER_URL   (optional) Public URL where ai_newsletter.html is hosted (e.g. GitHub Pages)
-  HTML_PATH        (optional) Path to ai_newsletter.html (defaults to "index.html" or "ai_newsletter.html")
+  DATA_PATH        (optional) Path to tools.json (defaults to "tools.json")
 """
 
 import json
 import os
-import re
+import datetime as dt
 import sys
 import time
 import urllib.error
@@ -20,38 +20,25 @@ GROUPME_POST_URL = "https://api.groupme.com/v3/bots/post"
 MAX_GROUPME_CHARS = 950  # GroupMe bot messages max out at 1,000 characters
 
 
-def extract_tools_from_html(html_path: str) -> list[dict]:
-    """Extract the TOOLS array from ai_newsletter.html without external dependencies."""
-    with open(html_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    match = re.search(r"const TOOLS = (\[.*?\]);", content, re.DOTALL)
-    if not match:
-        raise ValueError(f"Could not find TOOLS array in {html_path}")
-
-    js_array = match.group(1)
-    # Extract key fields per object safely
-    tools = []
-    for block in re.finditer(r"\{(.*?)\n\s*\}", js_array, re.DOTALL):
-        chunk = block.group(1)
-        def grab(key: str) -> str:
-            m = re.search(rf'(?:"{key}"|{key}):\s*([\'"])(.*?)\1', chunk)
-            return m.group(2) if m else ""
-
-        name = grab("name")
-        one_line = grab("oneLine")
-        pricing = grab("pricingBadge")
-        url = grab("url")
-        featured = bool(re.search(r'(?:"featured"|featured):\s*true', chunk))
-        if name and url:
-            tools.append({
-                "name": name,
-                "oneLine": one_line,
-                "pricingBadge": pricing,
-                "url": url,
-                "featured": featured,
-            })
-    return tools
+def load_edition(data_path: str, today: dt.date | None = None) -> dict:
+    """Only post a successfully generated, current edition from tools.json."""
+    with open(data_path, "r", encoding="utf-8") as f:
+        edition = json.load(f)
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    if edition.get("updatedAt") != today.isoformat():
+        raise ValueError("Refusing to post a stale newsletter edition.")
+    tools = edition.get("tools")
+    if not isinstance(tools, list) or not 5 <= len(tools) <= 8:
+        raise ValueError("Edition must contain 5–8 tools.")
+    if not isinstance(edition.get("issueLabel"), str) or not edition["issueLabel"].strip():
+        raise ValueError("Missing edition label.")
+    for tool in tools:
+        if not isinstance(tool, dict) or not isinstance(tool.get("featured"), bool):
+            raise ValueError("Invalid tool in edition.")
+        if not all(isinstance(tool.get(field), str) and tool[field].strip()
+                   for field in ("name", "oneLine", "pricingBadge", "url")):
+            raise ValueError("Incomplete tool in edition.")
+    return edition
 
 
 def build_messages(tools: list[dict], newsletter_url: str = "") -> list[str]:
@@ -116,23 +103,13 @@ def main() -> int:
         return 1
 
     newsletter_url = os.environ.get("NEWSLETTER_URL", "").strip()
-    html_path = os.environ.get("HTML_PATH", "").strip()
-    if not html_path:
-        for candidate in ("index.html", "ai_newsletter.html"):
-            if os.path.exists(candidate):
-                html_path = candidate
-                break
-
-    if not html_path or not os.path.exists(html_path):
-        print("Error: Could not find index.html or ai_newsletter.html.", file=sys.stderr)
+    try:
+        edition = load_edition(os.environ.get("DATA_PATH", "tools.json"))
+    except (OSError, ValueError, TypeError, AttributeError) as err:
+        print(f"Error: {err}", file=sys.stderr)
         return 1
 
-    tools = extract_tools_from_html(html_path)
-    if not tools:
-        print("Error: No tools extracted from HTML.", file=sys.stderr)
-        return 1
-
-    messages = build_messages(tools, newsletter_url=newsletter_url)
+    messages = build_messages(edition["tools"], newsletter_url=newsletter_url)
     for i, msg in enumerate(messages, start=1):
         print(f"Posting part {i}/{len(messages)} ({len(msg)} chars)...")
         post_message(bot_id, msg)

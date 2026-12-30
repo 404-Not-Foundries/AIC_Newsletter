@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Monday Drop — Nov 30–Dec 07, 2026</title>
+  <title>The Monday Drop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -277,7 +277,7 @@
         </span>
         <div class="truncate flex items-baseline gap-2.5">
           <span class="font-semibold tracking-tight text-sm sm:text-[15px]">The Monday Drop</span>
-          <span class="hidden sm:inline text-xs font-mono text-zinc-500 dark:text-zinc-400">Weekly Edition · Nov 23–Nov 30, 2026</span>
+          <span id="navIssueLabel" class="hidden sm:inline text-xs font-mono text-zinc-500 dark:text-zinc-400">Weekly Edition · Loading…</span>
         </div>
       </div>
 
@@ -308,10 +308,10 @@
           <div class="space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider glass-pill text-zinc-600 dark:text-zinc-300">
               <span class="h-1.5 w-1.5 rounded-full bg-[#0071E3]"></span>
-              <span>Weekly Product &amp; Tool Digest · Nov 30–Dec 07, 2026, 2026</span>
+              <span id="issueLabel">Weekly Product &amp; Tool Digest · Loading…</span>
             </div>
-            <h1 class="font-display text-4xl sm:text-5xl font-normal leading-[1.03] text-[#1D1D1F] dark:text-white">
-              Eight releases worth your attention this week.
+            <h1 id="editionHeadline" class="font-display text-4xl sm:text-5xl font-normal leading-[1.03] text-[#1D1D1F] dark:text-white">
+              Loading this week's releases…
             </h1>
             <p class="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-lg">
               A curated, noise-free brief of the tools, models, and updates that actually shipped. Explore the interactive deck, vote on what you're testing, or bookmark picks for later.
@@ -320,12 +320,12 @@
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <button id="jumpFeaturedBtn" type="button" class="btn-apple inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm cursor-pointer">
-              <span>#1 Launch: GPT-6.2 Astra &amp; Sol</span>
+              <span id="featuredLabel">Featured launch</span>
               <span aria-hidden="true">↓</span>
             </button>
             <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <span class="glass-pill px-2.5 py-1 rounded-full font-mono">8 tools</span>
-              <span class="glass-pill px-2.5 py-1 rounded-full font-mono text-emerald-700 dark:text-emerald-400">2 free / beta</span>
+              <span id="toolCount" class="glass-pill px-2.5 py-1 rounded-full font-mono">— tools</span>
+              <span id="freeCount" class="glass-pill px-2.5 py-1 rounded-full font-mono text-emerald-700 dark:text-emerald-400">— free / beta</span>
               <span id="totalVotesText" class="glass-pill px-2.5 py-1 rounded-full font-mono">0 votes</span>
             </div>
           </div>
@@ -377,16 +377,16 @@
       <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div id="categoryFilters" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by category">
           <button type="button" data-cat="all" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            All (7)
+            All
           </button>
           <button type="button" data-cat="coding" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Coding &amp; Models (3)
+            Coding &amp; Models
           </button>
           <button type="button" data-cat="images-video" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Images &amp; Worlds (0)
+            Images &amp; Worlds
           </button>
           <button type="button" data-cat="productivity" class="cat-btn btn-apple px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium cursor-pointer">
-            Productivity &amp; Writing (4)
+            Productivity &amp; Writing
           </button>
         </div>
 
@@ -457,14 +457,14 @@
       <p class="text-base font-medium">No tools match those filters</p>
       <p class="text-sm text-zinc-500 dark:text-zinc-400">Try clearing your search or switching back to all categories.</p>
       <button id="emptyResetBtn" type="button" class="btn-apple px-4 py-2 rounded-full text-sm font-medium bg-[#0071E3] text-white hover:bg-[#0077ED] cursor-pointer">
-        Show all 8 tools
+        Show all tools
       </button>
     </div>
 
   </main>
 
   <footer class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 border-t border-black/5 dark:border-white/10 text-xs text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-    <span class="font-mono">The Monday Drop · Issue #04 (Nov 30–Dec 07, 2026)</span>
+    <span id="footerIssueLabel" class="font-mono">The Monday Drop</span>
     <span>Curated from official release notes &amp; announcements.</span>
   </footer>
 
@@ -474,127 +474,64 @@
   </div>
 
   <script>
-    const TOOLS = [
-      {
-            "id": "cohere-transcription-nano",
-            "name": "Cohere Transcription & Nano",
-            "date": "Dec 07, 2026",
-            "category": "productivity",
-            "categoryLabel": "Productivity & Writing",
-            "accent": "from-emerald-500/20 to-lime-500/20",
-            "featured": true,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Released as an open-source transcription model update alongside a lightweight nano variant.",
-            "oneLine": "Updates Cohere's open-source speech-to-text model with a smaller nano version and a speech-cleaning mode tailored for dictation.",
-            "usefulFor": "Developers, voice app builders, and dictation users",
-            "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-            "highlight": "Adds cleaner dictation output and a compact nano option for lighter deployments.",
-            "initialVotes": 14
-      },
-      {
-            "id": "gemini-api-mid-conversation",
-            "name": "Gemini API Mid-Conversation Instructions",
-            "date": "Dec 03, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid API",
-            "pricingDetail": "Available to developers building with the Gemini API; pricing follows standard Gemini API usage terms.",
-            "oneLine": "Lets developers update system instructions and tools mid-conversation without invalidating their prompt cache.",
-            "usefulFor": "AI engineers and agentic workflow developers",
-            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-            "highlight": "Allows multi-turn agents to adapt rules and tools dynamically while keeping cached context intact.",
-            "initialVotes": 13
-      },
-      {
-            "id": "chatgpt-salesforce-plugin",
-            "name": "ChatGPT & Dots Salesforce Integration",
-            "date": "Dec 02, 2026",
-            "category": "productivity",
-            "categoryLabel": "Productivity & Writing",
-            "accent": "from-emerald-500/20 to-lime-500/20",
-            "featured": false,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid",
-            "pricingDetail": "Accessible through the updated Salesforce plugin for ChatGPT and dots under OpenAI and Salesforce customer accounts.",
-            "oneLine": "Brings Salesforce sales, marketing, and revenue operations workflows directly into ChatGPT and dots.",
-            "usefulFor": "Sales, marketing, and revenue operations teams",
-            "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-            "highlight": "Connects enterprise CRM workflows directly inside ChatGPT and dots for faster go-to-market execution.",
-            "initialVotes": 12
-      },
-      {
-            "id": "intuit-openai-nightfalcon",
-            "name": "NightFalcon",
-            "date": "Dec 03, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid",
-            "pricingDetail": "Developed jointly by Intuit and OpenAI for enterprise security operations; commercial pricing is not publicly disclosed.",
-            "oneLine": "Combines Intuit's business context with OpenAI's cyber capabilities to automate security investigations and guide remediation.",
-            "usefulFor": "Enterprise security operations and IT teams",
-            "url": "https://openai.com/business/customer-stories/intuit",
-            "highlight": "Demonstrates how domain-specific business context can pair with frontier AI to speed up cyber remediation.",
-            "initialVotes": 11
-      },
-      {
-            "id": "chatgpt-enterprise-california",
-            "name": "ChatGPT Enterprise for California Public Servants",
-            "date": "Dec 04, 2026",
-            "category": "productivity",
-            "categoryLabel": "Productivity & Writing",
-            "accent": "from-emerald-500/20 to-lime-500/20",
-            "featured": false,
-            "pricingTier": "paid",
-            "pricingBadge": "Paid",
-            "pricingDetail": "Eligible California state and local agencies receive ChatGPT Enterprise with no monthly platform fee per user and 50% off usage upon requesting a quote.",
-            "oneLine": "Expands enterprise AI access across California state and local government agencies with discounted usage-based pricing.",
-            "usefulFor": "California state and local government agencies",
-            "url": "https://openai.com/index/expanding-ai-access-california-government",
-            "highlight": "Removes per-seat monthly platform fees to lower barriers for public-sector AI adoption.",
-            "initialVotes": 10
-      },
-      {
-            "id": "google-kaggle-eval-intensive",
-            "name": "Google & Kaggle AI Evaluation Intensive",
-            "date": "Dec 07, 2026",
-            "category": "coding",
-            "categoryLabel": "Coding & Models",
-            "accent": "from-blue-500/20 to-indigo-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Registration is open through Google and Kaggle with no stated fee for the 5-day course.",
-            "oneLine": "A 5-day intensive training program from Google and Kaggle focused on evaluating AI systems.",
-            "usefulFor": "ML engineers, data scientists, and AI developers",
-            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
-            "highlight": "Equips practitioners with structured evaluation skills as reliable testing becomes critical for production AI.",
-            "initialVotes": 9
-      },
-      {
-            "id": "google-search-training-control",
-            "name": "Google Search Services History AI Control",
-            "date": "Nov 30, 2026",
-            "category": "productivity",
-            "categoryLabel": "Productivity & Writing",
-            "accent": "from-emerald-500/20 to-lime-500/20",
-            "featured": false,
-            "pricingTier": "free",
-            "pricingBadge": "Free",
-            "pricingDetail": "Included at no cost within Google account privacy settings for users of Search, Maps, and Shopping.",
-            "oneLine": "Lets users opt out of having their Search, Maps, and Shopping activity used for AI model training without deleting their history.",
-            "usefulFor": "Everyday Google Search, Maps, and Shopping users",
-            "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
-            "highlight": "Separates personal history convenience from AI training consent for mainstream Google users.",
-            "initialVotes": 8
+    let TOOLS = [];
+    let currentEdition = null;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function applyEdition(edition) {
+      if (!edition || typeof edition.issueLabel !== 'string' ||
+          typeof edition.updatedAt !== 'string' || !Array.isArray(edition.tools) ||
+          edition.tools.length < 5 || edition.tools.length > 8) {
+        throw new Error('Invalid newsletter edition');
       }
-];
+      const required = ['id', 'name', 'date', 'category', 'categoryLabel', 'pricingTier',
+        'pricingBadge', 'pricingDetail', 'oneLine', 'usefulFor', 'url', 'highlight'];
+      const ids = new Set();
+      for (const tool of edition.tools) {
+        if (!tool || !required.every(key => typeof tool[key] === 'string') ||
+            !/^[a-z0-9-]+$/.test(tool.id) || ids.has(tool.id) ||
+            !/^https?:\/\//i.test(tool.url) || !Number.isFinite(tool.initialVotes)) {
+          throw new Error('Invalid newsletter tool');
+        }
+        ids.add(tool.id);
+      }
+      TOOLS = edition.tools;
+      currentEdition = edition;
+      for (const t of TOOLS) {
+        if (state.votes[t.id] === undefined) state.votes[t.id] = t.initialVotes;
+      }
+      const featured = TOOLS.find(t => t.featured) || TOOLS[0];
+      document.title = 'The Monday Drop — ' + edition.issueLabel;
+      document.getElementById('navIssueLabel').textContent = 'Weekly Edition · ' + edition.issueLabel;
+      document.getElementById('issueLabel').textContent = 'Weekly Product & Tool Digest · ' + edition.issueLabel;
+      document.getElementById('editionHeadline').textContent = TOOLS.length + ' releases worth your attention this week.';
+      document.getElementById('featuredLabel').textContent = '#1 Launch: ' + featured.name;
+      document.getElementById('toolCount').textContent = TOOLS.length + ' tools';
+      document.getElementById('freeCount').textContent = TOOLS.filter(t => t.pricingTier === 'free').length + ' free / beta';
+      document.getElementById('footerIssueLabel').textContent = 'The Monday Drop · ' + edition.issueLabel;
+      document.getElementById('emptyResetBtn').textContent = 'Show all ' + TOOLS.length + ' tools';
+      const labels = { all: 'All', coding: 'Coding & Models', 'images-video': 'Images & Worlds', productivity: 'Productivity & Writing' };
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const cat = btn.dataset.cat;
+        btn.textContent = labels[cat] + ' (' + (cat === 'all' ? TOOLS.length : TOOLS.filter(t => t.category === cat).length) + ')';
+      });
+    }
+
+    async function refreshEdition() {
+      const response = await fetch('./tools.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) throw new Error('Newsletter request failed: ' + response.status);
+      const edition = await response.json();
+      if (currentEdition && JSON.stringify(currentEdition) === JSON.stringify(edition)) return;
+      applyEdition(edition);
+      state.deckIndex = 0;
+      clearHighlight();
+      renderAll();
+    }
 
     function getCardVisual(category, index) {
       if (category === 'coding') {
@@ -649,9 +586,7 @@
       theme: 'light'
     };
 
-    TOOLS.forEach((t) => {
-      state.votes[t.id] = t.initialVotes;
-    });
+
 
     function loadPersistedState() {
       try {
@@ -798,10 +733,10 @@
                       : ''
                   }
                   <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full glass-pill text-zinc-600 dark:text-zinc-300">
-                    ${tool.categoryLabel}
+                    ${escapeHtml(tool.categoryLabel)}
                   </span>
                   <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${pricingClass}">
-                    ${tool.pricingBadge}
+                    ${escapeHtml(tool.pricingBadge)}
                   </span>
                   ${
                     isTopCommunity
@@ -809,33 +744,33 @@
                       : ''
                   }
                 </div>
-                <span class="text-xs font-mono text-zinc-400">${tool.date}</span>
+                <span class="text-xs font-mono text-zinc-400">${escapeHtml(tool.date)}</span>
               </div>
 
               <div class="flex items-start gap-4">
                 ${getCardVisual(tool.category, index)}
                 <div class="min-w-0 flex-1">
                   <h3 class="font-display text-2xl sm:text-[28px] leading-[1.12] text-[#1D1D1F] dark:text-white">
-                    ${tool.name}
+                    ${escapeHtml(tool.name)}
                   </h3>
                   <p class="mt-2 text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                    ${tool.oneLine}
+                    ${escapeHtml(tool.oneLine)}
                   </p>
                 </div>
               </div>
 
               <div class="text-xs sm:text-[13px] text-zinc-500 dark:text-zinc-400">
-                <span class="font-medium text-zinc-800 dark:text-zinc-200">Best for</span> — ${tool.usefulFor}
+                <span class="font-medium text-zinc-800 dark:text-zinc-200">Best for</span> — ${escapeHtml(tool.usefulFor)}
               </div>
 
               <div class="accordion-wrap ${isExpanded ? 'is-open' : ''}">
                 <div class="accordion-inner">
                   <div class="p-4 rounded-2xl bg-zinc-50/90 dark:bg-white/[0.04] border border-black/5 dark:border-white/10 space-y-2 text-xs sm:text-[13px]">
                     <p class="text-zinc-700 dark:text-zinc-200 leading-relaxed">
-                      <strong class="font-semibold">Pricing &amp; Access:</strong> ${tool.pricingDetail}
+                      <strong class="font-semibold">Pricing &amp; Access:</strong> ${escapeHtml(tool.pricingDetail)}
                     </p>
                     <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                      <strong class="font-semibold">Why it matters:</strong> ${tool.highlight}
+                      <strong class="font-semibold">Why it matters:</strong> ${escapeHtml(tool.highlight)}
                     </p>
                   </div>
                 </div>
@@ -888,7 +823,7 @@
               </div>
 
               <a
-                href="${tool.url}"
+                href="${escapeHtml(tool.url)}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-apple inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F] hover:opacity-85"
@@ -1162,20 +1097,20 @@
     }
 
     function handleRecommenderGoal(goal) {
-      const map = {
-        coding: { id: 'gpt-6-2', label: 'GPT-6.2 Astra & Sol — multi-service debugging and high-throughput coding.' },
-        visuals: { id: 'mai-image-2-7', label: 'MAI Image 2.7 & Canvas — #1 image editing with native transparency.' },
-        workflow: { id: 'chatgpt-space', label: 'ChatGPT Space & Live Dictation — live-updating Pages and unlimited voice dictation.' },
-        free: { id: 'coderabbit-verify', label: 'CodeRabbit Verify — free public beta for autonomous PR and flow testing.' }
-      };
-      const pick = map[goal];
-      if (!pick) return;
+      const categories = { coding: 'coding', visuals: 'images-video', workflow: 'productivity' };
+      const matches = TOOLS.filter(t => goal === 'free' ? t.pricingTier === 'free' : t.category === categories[goal]);
+      const pick = matches.find(t => t.featured) || matches[0];
+      if (!pick) {
+        clearHighlight();
+        document.getElementById('recommenderResult').textContent = 'No matching releases in this edition.';
+        return;
+      }
 
       resetAllFilters();
       state.viewMode = 'grid';
       state.highlightedToolId = pick.id;
       state.expandedIds.add(pick.id);
-      document.getElementById('recommenderResult').textContent = pick.label;
+      document.getElementById('recommenderResult').textContent = pick.name + ' — ' + pick.oneLine;
       document.getElementById('clearPickBtn').classList.remove('hidden');
 
       document.querySelectorAll('.goal-btn').forEach((b) => {
@@ -1299,11 +1234,19 @@
       renderTools();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       loadPersistedState();
       applyTheme();
-      renderAll();
-      initHero3D();
+      try {
+        await refreshEdition();
+      } catch (error) {
+        console.error(error);
+        document.getElementById('editionHeadline').textContent = 'Newsletter unavailable. Please refresh to try again.';
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshEdition().catch(error => console.error(error));
+      });
+      try { initHero3D(); } catch (error) { console.warn('3D preview unavailable', error); }
 
       attachDampedTilt(document.getElementById('toolsContainer'));
       attachDampedTilt(document.getElementById('deckStage'));
@@ -1392,10 +1335,12 @@
       document.getElementById('jumpFeaturedBtn').addEventListener('click', () => {
         resetAllFilters();
         state.viewMode = 'grid';
-        state.highlightedToolId = 'gpt-6-2';
-        state.expandedIds.add('gpt-6-2');
+        const featured = TOOLS.find(t => t.featured) || TOOLS[0];
+        if (!featured) return;
+        state.highlightedToolId = featured.id;
+        state.expandedIds.add(featured.id);
         renderAll();
-        const card = document.getElementById('card-gpt-6-2');
+        const card = document.getElementById('card-' + featured.id);
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 

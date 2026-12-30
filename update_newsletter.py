@@ -130,7 +130,7 @@ def fetch_recent_items(days: int = 8) -> list[dict]:
             pub_raw = (date_el.text or "").strip() if date_el is not None else ""
             pub_dt = parse_date(pub_raw)
 
-            if pub_dt and pub_dt < cutoff:
+            if not pub_dt or pub_dt < cutoff or pub_dt > dt.datetime.now(dt.timezone.utc):
                 continue
             if title and link.startswith("http"):
                 items.append({
@@ -236,7 +236,9 @@ Articles:
     if not isinstance(curated, list) or len(curated) < 5:
         raise RuntimeError(f"Expected >= 5 curated tools, got {len(curated) if isinstance(curated, list) else type(curated)}")
 
-    allowed_urls = {item["url"] for item in feed_items}
+    sources = {item["url"]: item for item in feed_items}
+    seen_urls = set()
+    seen_ids = set()
     cleaned = []
     for idx, t in enumerate(curated[:8]):
         cat = t.get("category", "productivity")
@@ -244,16 +246,19 @@ Articles:
             cat = "productivity"
         cat_label, accent = CATEGORY_META[cat]
         url = t.get("url", "")
-        if url not in allowed_urls:
+        slug = re.sub(r"[^a-z0-9-]", "-", str(t.get("id", f"tool-{idx+1}")).lower()).strip("-") or f"tool-{idx+1}"
+        if url not in sources or url in seen_urls or slug in seen_ids:
             continue
+        seen_urls.add(url)
+        seen_ids.add(slug)
         cleaned.append({
-            "id": re.sub(r"[^a-z0-9-]", "-", str(t.get("id", f"tool-{idx+1}")).lower()).strip("-") or f"tool-{idx+1}",
+            "id": slug,
             "name": str(t.get("name", "Untitled Tool")),
-            "date": str(t.get("date", "This week")),
+            "date": sources[url]["date"],
             "category": cat,
             "categoryLabel": cat_label,
             "accent": accent,
-            "featured": idx == 0,
+            "featured": not cleaned,
             "pricingTier": "free" if t.get("pricingTier") == "free" else "paid",
             "pricingBadge": str(t.get("pricingBadge", "Paid")),
             "pricingDetail": str(t.get("pricingDetail", "See official announcement for plan details.")),
@@ -292,8 +297,8 @@ def main() -> int:
     items = fetch_recent_items(days=8)
     print(f"Fetched {len(items)} recent items.")
     if len(items) < 5:
-        print("Not enough recent items fetched; keeping existing tools.json.", file=sys.stderr)
-        return 0
+        print("Not enough recent items fetched; refusing to publish the existing issue.", file=sys.stderr)
+        return 1
 
     print("Curating top launches with Gemini...")
     tools = curate_with_gemini(api_key, items)
